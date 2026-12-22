@@ -2,6 +2,10 @@
 
 A Chrome extension that keeps separate bookmark rows, such as Personal and Work, and switches the bookmarks bar between them.
 
+![The popup before and after switching from Personal to Work. The yellow ribbon moves to the profile that is on the bookmarks bar.](screenshots/switch.png)
+
+Click a profile and its bookmarks replace the ones on your bar. The yellow ribbon marks the one that is showing.
+
 ## Install
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
@@ -17,6 +21,8 @@ If the bookmarks bar is hidden, show it with ⌘⇧B (Ctrl+Shift+B on Windows an
 - Alt+Shift+K (⌥⇧K on a Mac) moves to the next profile. Change it at `chrome://extensions/shortcuts`.
 - To delete a profile and its bookmarks, click its trash icon in the popup. If it is showing, the first profile left in the list takes its place. Your last profile can't be deleted.
 - To import, open the popup and click **Import bookmarks or manage profiles**, then choose a bookmarks HTML file. It can fill a new profile, or add to or replace an existing one.
+
+![The import page, previewing the bookmarks in Work.html before adding them to a new profile called Work.](screenshots/import.png)
 
 ## Where bookmarks are kept
 
