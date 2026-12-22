@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmark Switcher</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { font-size: 14px; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
+  h2 { margin-top: 48px; font-size: 18px; }
+  h1 + ul { margin-top: 20px; }
+  #profiles { display: grid; gap: 8px; }
+  .profile { display: grid; gap: 10px; padding: 12px 14px 14px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .head .name { margin-right: auto; }
+  .head form { display: flex; flex: 1; gap: 8px; }
+  .head input { flex: 1; min-width: 0; }
+  h2 + p { max-width: 62ch; margin-top: 6px; }
+  #drop { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 6px; }
+  #drop.over { border-style: solid; background: var(--row); }
+  #import { display: grid; gap: 18px; margin-top: 20px; }
+  .preview { padding: 12px 14px; border-radius: 6px; background: var(--row); }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .field { display: grid; gap: 5px; min-width: 0; align-content: start; }
+  .field > span { font-weight: 600; }
+  .field > select, .field > input { width: 100%; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; border: 0; }
+  #import .primary { justify-self: start; }
+  .message { margin-top: 14px; }
+  #done { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your bookmark rows</h1>
+  <ul id="profiles"></ul>
+  <p id="message" class="message" role="status" hidden></p>
+
+  <h2>Import bookmarks</h2>
+  <p class="quiet">Use a bookmarks HTML file. To get one from Chrome, open the Bookmark Manager, then its three-dot menu, and choose Export bookmarks. Other browsers have a similar option.</p>
+  <div id="drop">
+    <button id="choose" class="button" type="button">Choose file</button>
+    <span id="filename" class="quiet">or drop it here</span>
+    <input id="file" type="file" accept=".html,.htm,text/html" hidden>
+  </div>
+  <p id="import-message" class="message" role="status" hidden></p>
+  <form id="import" hidden>
+    <div id="preview" class="preview"></div>
+    <div class="fields">
+      <label class="field"><span>Bookmarks to import</span><select name="source"></select></label>
+      <label class="field"><span>Import into</span><select name="target"></select></label>
+      <label class="field" id="name-field"><span>Profile name</span><input name="name" maxlength="40" autocomplete="off" required></label>
+    </div>
+    <fieldset id="mode">
+      <label><input type="radio" name="mode" value="add" checked> Add after its current bookmarks</label>
+      <label><input type="radio" name="mode" value="replace"> Delete its current bookmarks first</label>
+    </fieldset>
+    <p id="scripts" class="quiet" hidden></p>
+    <button class="button primary" id="submit"></button>
+  </form>
+  <div id="done" role="status" hidden></div>
+</main>
+<script type="module" src="manage.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #26282c);
+  --row: light-dark(#eceff4, #3a3d42);
+  --row-hover: light-dark(#dfe4ec, #464a50);
+  --ink: light-dark(#1d2026, #f0f1f3);
+  --quiet: light-dark(#5a616d, #b0b5be);
+  --line: light-dark(#8b93a1, #7b818c);
+  --ribbon: #f2b01e;
+  --error: light-dark(#b3261e, #ffb4ab);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: inherit; /* Chrome sets 75% on extension pages */ background: var(--page); color: var(--ink); }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.button, input:not([type=radio]), select {
+  min-height: 32px; padding: 5px 12px;
+  border: 1px solid var(--line); border-radius: 6px; background: transparent;
+}
+select { background: var(--page); }
+.button:hover:enabled { background: var(--row); }
+.button.primary { border-color: var(--ink); background: var(--ink); color: var(--page); font-weight: 600; }
+.button.primary:hover:enabled { background: var(--ink); opacity: .88; }
+.link { padding: 4px 0; border: 0; background: none; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--ink); }
+.quiet { color: var(--quiet); }
+.error { color: var(--error); }
+
+/* The bookmark row in miniature. It runs off the edge like the real one. */
+.strip {
+  display: flex; gap: 12px; min-width: 0; overflow: hidden; white-space: nowrap;
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+.strip.empty { color: var(--quiet); mask-image: none; }
+.chip { display: inline-flex; flex: none; align-items: center; gap: 6px; font-size: 12px; }
+.chip img, .folder { width: 16px; height: 16px; }
+.folder { position: relative; }
+.folder::before { content: ""; position: absolute; inset: 4px 1px 2px; border: 1.5px solid var(--quiet); border-radius: 2px; }
+.folder::after { content: ""; position: absolute; left: 1px; top: 2px; width: 6px; height: 3px; background: var(--quiet); border-radius: 1px 1px 0 0; }
+
+/* Ribbon marks the profile whose bookmarks are on the bar. */
+.profile { position: relative; border-radius: 6px; background: var(--row); }
+.profile.active::before {
+  content: ""; position: absolute; top: 0; left: 14px; width: 12px; height: 22px;
+  background: var(--ribbon); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+.profile.active .name { padding-left: 22px; }
+.name { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+
+.confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.confirm span { flex: 1 1 240px; }
+.profile.active:has(.confirm)::before { display: none; }

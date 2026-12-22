@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Switcher",
+  "version": "1.0.0",
+  "description": "Keep separate bookmark rows for personal, work and anything else, and switch between them in one click.",
+  "minimum_chrome_version": "116",
+  "permissions": ["bookmarks", "favicon"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Bookmark Switcher" },
+  "options_ui": { "page": "manage.html", "open_in_tab": true },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "next-profile": {
+      "suggested_key": { "default": "Alt+Shift+K" },
+      "description": "Switch to the next profile"
+    }
+  }
+}
