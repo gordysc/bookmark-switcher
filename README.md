@@ -32,6 +32,10 @@ Rows that are not showing are ordinary bookmarks in **Other bookmarks / Bookmark
 - **Before uninstalling**, nothing needs exporting: hidden rows stay in that folder.
 - Imported bookmarks show a generic icon until you first visit the site.
 
+## Privacy
+
+Everything stays in your browser. See the [privacy policy](PRIVACY.md).
+
 ## License
 
 [MIT](LICENSE)
